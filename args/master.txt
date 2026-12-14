@@ -1,0 +1,4 @@
+--outputdir results/master
+--include master
+--loglevel INFO
+--name Master_Suite

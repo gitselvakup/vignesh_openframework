@@ -1,0 +1,7 @@
+python -m robot -A args/master.txt tests
+python -m robot -A args/smoke.txt tests
+python -m robot -A args/sanity.txt tests
+python -m robot -A args/regression.txt tests
+python -m robot -A args/e2e.txt tests
+python -m robot -A args/datadriven.txt tests
+python -m robot -A args/allure.txt tests

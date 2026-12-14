@@ -1,0 +1,4 @@
+--listener allure_robotframework:allure-results
+--include sanity
+--loglevel INFO
+--name Allure_Sanity_Suite

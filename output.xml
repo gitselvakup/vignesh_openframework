@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5 (Python 3.14.3 on win32)" generated="2026-12-14T19:06:02.103940" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="D:\vignesh_opencartframework\tests">
+<suite id="s1-s1" name="Account Registration" source="D:\vignesh_opencartframework\tests\account_registration.robot">
+<test id="s1-s1-t1" name="User Registration Test" line="19">
+<kw name="Open Application" owner="config" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-14T19:06:04.419883" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\vignesh_opencartframework\\browser\\traces\\temp\\f687a895-3983-4403-a890-021e077d72ce"}</msg>
+<msg time="2026-12-14T19:06:04.775983" level="INFO">Starting Browser process C:\Users\USER\AppData\Roaming\Python\Python314\site-packages\Browser\wrapper\index.js using at 127.0.0.1:51899</msg>
+<msg time="2026-12-14T19:06:08.792942" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\vignesh_opencartframework\\browser\\traces\\temp\\f687a895-3983-4403-a890-021e077d72ce"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-14T19:06:04.411158" elapsed="4.382788"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-14T19:06:08.807694" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 768,
+    "width": 1366
+  }
+}</msg>
+<msg time="2026-12-14T19:06:08.840932" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-14T19:06:08.841249" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 768, 'width': 1366}}</msg>
+<arg>viewport={'width': 1366, 'height': 768}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-14T19:06:08.800401" elapsed="0.041175"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-14T19:06:11.787536" level="INFO">Successfully initialized new page object and opened url: https://tutorialsninja.com/demo/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-14T19:06:08.845789" elapsed="2.942217"/>
+</kw>
+<doc>Opens a new browser, context and page on the base URL.</doc>
+<status status="PASS" start="2026-12-14T19:06:04.407928" elapsed="7.384030"/>
+</kw>
+<kw name="Click My Account" owner="HomePage">
+<try>
+<branch type="TRY">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:11.800090" level="INFO">Clicks the element 'css=span:has-text("My Account")'.</msg>
+<arg>${LNK_MY_ACCOUNT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:11.798096" elapsed="0.812676"/>
+</kw>
+<status status="PASS" start="2026-12-14T19:06:11.796370" elapsed="0.821753"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Exception occurred while clicking 'My Account': ${error}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:12.619906" elapsed="0.000366"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${error}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:12.621034" elapsed="0.000359"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T19:06:12.618903" elapsed="0.002903"/>
+</branch>
+<status status="PASS" start="2026-12-14T19:06:11.796017" elapsed="0.826249"/>
+</try>
+<doc>Click "My Account" link.</doc>
+<status status="PASS" start="2026-12-14T19:06:11.794415" elapsed="0.828207"/>
+</kw>
+<kw name="Click Register" owner="HomePage">
+<try>
+<branch type="TRY">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:12.630155" level="INFO">Clicks the element 'css=a:has-text("Register")'.</msg>
+<arg>${LNK_REGISTER}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:12.626628" elapsed="0.390247"/>
+</kw>
+<status status="PASS" start="2026-12-14T19:06:12.625699" elapsed="0.393845"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Exception occurred while clicking 'Register': ${error}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:13.020686" elapsed="0.000293"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${error}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:13.021636" elapsed="0.000271"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T19:06:13.020095" elapsed="0.002137"/>
+</branch>
+<status status="PASS" start="2026-12-14T19:06:12.625596" elapsed="0.396959"/>
+</try>
+<doc>Click "Register" link.</doc>
+<status status="PASS" start="2026-12-14T19:06:12.624395" elapsed="0.398315"/>
+</kw>
+<kw name="Get First Name" owner="RandomDataUtil">
+<msg time="2026-12-14T19:06:13.025198" level="INFO">${first_name} = Todd</msg>
+<var>${first_name}</var>
+<status status="PASS" start="2026-12-14T19:06:13.023533" elapsed="0.001850"/>
+</kw>
+<kw name="Set First Name" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.044952" level="INFO">Fills the text 'Todd' in the given field.</msg>
+<arg>${TXT_FIRSTNAME}</arg>
+<arg>${fname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.043094" elapsed="0.446661"/>
+</kw>
+<arg>${first_name}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.040885" elapsed="0.458213"/>
+</kw>
+<kw name="Get Last Name" owner="RandomDataUtil">
+<msg time="2026-12-14T19:06:13.502935" level="INFO">${last_name} = Carey</msg>
+<var>${last_name}</var>
+<status status="PASS" start="2026-12-14T19:06:13.500783" elapsed="0.002349"/>
+</kw>
+<kw name="Set Last Name" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.524571" level="INFO">Fills the text 'Carey' in the given field.</msg>
+<arg>${TXT_LASTNAME}</arg>
+<arg>${lname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.522208" elapsed="0.110537"/>
+</kw>
+<arg>${last_name}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.520457" elapsed="0.115268"/>
+</kw>
+<kw name="Get Email" owner="RandomDataUtil">
+<msg time="2026-12-14T19:06:13.638440" level="INFO">${email} = sawyerbrian@example.org</msg>
+<var>${email}</var>
+<status status="PASS" start="2026-12-14T19:06:13.636717" elapsed="0.001865"/>
+</kw>
+<kw name="Set Email" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.657983" level="INFO">Fills the text 'sawyerbrian@example.org' in the given field.</msg>
+<arg>${TXT_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.655156" elapsed="0.040002"/>
+</kw>
+<arg>${email}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.653253" elapsed="0.059540"/>
+</kw>
+<kw name="Get Phone Number" owner="RandomDataUtil">
+<msg time="2026-12-14T19:06:13.739783" level="INFO">${phone} = (768)393-2741x7586</msg>
+<var>${phone}</var>
+<status status="PASS" start="2026-12-14T19:06:13.737461" elapsed="0.002480"/>
+</kw>
+<kw name="Set Telephone" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.752377" level="INFO">Fills the text '(768)393-2741x7586' in the given field.</msg>
+<arg>${TXT_TELEPHONE}</arg>
+<arg>${tel}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.748095" elapsed="0.066496"/>
+</kw>
+<arg>${phone}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.746899" elapsed="0.072138"/>
+</kw>
+<kw name="Get Password" owner="RandomDataUtil">
+<msg time="2026-12-14T19:06:13.820705" level="INFO">${password} = d_h&amp;7XUeo6</msg>
+<var>${password}</var>
+<status status="PASS" start="2026-12-14T19:06:13.819948" elapsed="0.000837"/>
+</kw>
+<kw name="Set Password" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.836373" level="INFO">Fills the text 'd_h&amp;7XUeo6' in the given field.</msg>
+<arg>${TXT_PASSWORD}</arg>
+<arg>${pwd}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.825207" elapsed="0.078809"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.823136" elapsed="0.091219"/>
+</kw>
+<kw name="Set Confirm Password" owner="RegistrationPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:13.920758" level="INFO">Fills the text 'd_h&amp;7XUeo6' in the given field.</msg>
+<arg>${TXT_CONFIRM_PASSWORD}</arg>
+<arg>${pwd}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:13.918680" elapsed="0.083300"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2026-12-14T19:06:13.917362" elapsed="0.091036"/>
+</kw>
+<kw name="Set Privacy Policy" owner="RegistrationPage">
+<kw name="Check Checkbox" owner="Browser">
+<arg>${CHK_POLICY}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Checks the checkbox or selects radio button found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:14.019101" elapsed="0.210355"/>
+</kw>
+<doc>Checks the privacy policy checkbox.</doc>
+<status status="PASS" start="2026-12-14T19:06:14.011971" elapsed="0.218104"/>
+</kw>
+<kw name="Click Continue" owner="RegistrationPage">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:14.237989" level="INFO">Clicks the element 'css=input[value="Continue"]'.</msg>
+<arg>${REG_CONTINUE}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:14.236265" elapsed="2.215526"/>
+</kw>
+<status status="PASS" start="2026-12-14T19:06:14.234813" elapsed="2.236291"/>
+</kw>
+<kw name="Get Confirmation Msg" owner="RegistrationPage">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-14T19:06:16.679500" level="INFO">Text: ['Your Account Has Been Created!']</msg>
+<msg time="2026-12-14T19:06:16.679949" level="INFO">${msg} = Your Account Has Been Created!</msg>
+<var>${msg}</var>
+<arg>${MSG_CONFIRMATION}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:16.479182" elapsed="0.200848"/>
+</kw>
+<return>
+<value>${msg}</value>
+<status status="PASS" start="2026-12-14T19:06:16.682552" elapsed="0.000309"/>
+</return>
+<msg time="2026-12-14T19:06:16.683365" level="INFO">${confirmation_msg} = Your Account Has Been Created!</msg>
+<var>${confirmation_msg}</var>
+<doc>Returns the confirmation message text.</doc>
+<status status="PASS" start="2026-12-14T19:06:16.476739" elapsed="0.206695"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${confirmation_msg}</arg>
+<arg>Your Account Has Been Created!</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-14T19:06:16.685991" elapsed="0.001581"/>
+</kw>
+<kw name="Close Application" owner="config" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-14T19:06:17.436159" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-14T19:06:16.689456" elapsed="0.746970"/>
+</kw>
+<doc>Closes the browser.</doc>
+<status status="PASS" start="2026-12-14T19:06:16.688457" elapsed="0.750390"/>
+</kw>
+<tag>account</tag>
+<tag>master</tag>
+<tag>regression</tag>
+<tag>sanity</tag>
+<status status="PASS" start="2026-12-14T19:06:04.399230" elapsed="13.040135"/>
+</test>
+<doc>Test Case: Account Registration
+
+Steps:
+1) Navigate to application URL
+2) Go to 'My Account' and click 'Register'
+3) Fill in registration details with random data
+4) Agree to Privacy Policy and submit the form
+5) Validate the confirmation message</doc>
+<status status="PASS" start="2026-12-14T19:06:02.395629" elapsed="15.066887"/>
+</suite>
+<suite id="s1-s2" name="Login" source="D:\vignesh_opencartframework\tests\login.robot">
+<test id="s1-s2-t1" name="User Login Test" line="18">
+<kw name="Open Application" owner="config" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-14T19:06:17.566917" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\vignesh_opencartframework\\browser\\traces\\temp\\27bbfc65-3cdd-4416-982c-df52c2496480"}</msg>
+<msg time="2026-12-14T19:06:19.022461" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\vignesh_opencartframework\\browser\\traces\\temp\\27bbfc65-3cdd-4416-982c-df52c2496480"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-14T19:06:17.562823" elapsed="1.462034"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-14T19:06:19.032148" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 768,
+    "width": 1366
+  }
+}</msg>
+<msg time="2026-12-14T19:06:19.069059" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-14T19:06:19.069226" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 768, 'width': 1366}}</msg>
+<arg>viewport={'width': 1366, 'height': 768}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-14T19:06:19.028794" elapsed="0.040625"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-14T19:06:20.932234" level="INFO">Successfully initialized new page object and opened url: https://tutorialsninja.com/demo/</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-14T19:06:19.072826" elapsed="1.859958"/>
+</kw>
+<doc>Opens a new browser, context and page on the base URL.</doc>
+<status status="PASS" start="2026-12-14T19:06:17.561720" elapsed="3.374277"/>
+</kw>
+<kw name="Click My Account" owner="HomePage">
+<try>
+<branch type="TRY">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:20.941626" level="INFO">Clicks the element 'css=span:has-text("My Account")'.</msg>
+<arg>${LNK_MY_ACCOUNT}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:20.940058" elapsed="0.691901"/>
+</kw>
+<status status="PASS" start="2026-12-14T19:06:20.939425" elapsed="0.710041"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Exception occurred while clicking 'My Account': ${error}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:21.650680" elapsed="0.000547"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${error}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:21.652027" elapsed="0.000484"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T19:06:21.649971" elapsed="0.002832"/>
+</branch>
+<status status="PASS" start="2026-12-14T19:06:20.939300" elapsed="0.713745"/>
+</try>
+<doc>Click "My Account" link.</doc>
+<status status="PASS" start="2026-12-14T19:06:20.938363" elapsed="0.714825"/>
+</kw>
+<kw name="Click Login" owner="HomePage">
+<try>
+<branch type="TRY">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:21.674605" level="INFO">Clicks the element 'css=a:has-text("Login")'.</msg>
+<arg>${LNK_LOGIN}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:21.659412" elapsed="0.376286"/>
+</kw>
+<status status="PASS" start="2026-12-14T19:06:21.657654" elapsed="0.383527"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Exception occurred while clicking 'Login': ${error}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:22.041934" elapsed="0.000231"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${error}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:22.042650" elapsed="0.000175"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T19:06:22.041471" elapsed="0.001544"/>
+</branch>
+<status status="PASS" start="2026-12-14T19:06:21.657377" elapsed="0.385823"/>
+</try>
+<doc>Click "Login" link.</doc>
+<status status="PASS" start="2026-12-14T19:06:21.654933" elapsed="0.388362"/>
+</kw>
+<kw name="Set Email" owner="LoginPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:22.045960" level="INFO">Fills the text 'tutorialdemo@abc.com' in the given field.</msg>
+<arg>${TXT_EMAIL_ADDRESS}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.044812" elapsed="0.161806"/>
+</kw>
+<arg>${EMAIL}</arg>
+<doc>Sets the email address in the email field.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.043901" elapsed="0.167456"/>
+</kw>
+<kw name="Set Password" owner="LoginPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-12-14T19:06:22.215277" level="INFO">Fills the text 'test@123' in the given field.</msg>
+<arg>${TXT_PASSWORD}</arg>
+<arg>${pwd}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.213771" elapsed="0.046380"/>
+</kw>
+<arg>${PASSWORD}</arg>
+<doc>Sets the password in the password field.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.212656" elapsed="0.053089"/>
+</kw>
+<kw name="Click Login Button" owner="LoginPage">
+<kw name="Click" owner="Browser">
+<msg time="2026-12-14T19:06:22.273611" level="INFO">Clicks the element 'css=input[value="Login"]'.</msg>
+<arg>${BTN_LOGIN}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.270421" elapsed="1.431815"/>
+</kw>
+<doc>Clicks the login button.</doc>
+<status status="PASS" start="2026-12-14T19:06:22.268761" elapsed="1.442027"/>
+</kw>
+<kw name="Is My Account Page Exists" owner="MyAccountPage">
+<try>
+<branch type="TRY">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-12-14T19:06:23.867441" level="INFO">Waited for Element with selector css=h2:has-text("My Account") at state visible</msg>
+<arg>${MSG_HEADING}</arg>
+<arg>visible</arg>
+<arg>timeout=5s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.719521" elapsed="0.150752"/>
+</kw>
+<return>
+<value>${True}</value>
+<status status="PASS" start="2026-12-14T19:06:23.875961" elapsed="0.003260"/>
+</return>
+<status status="PASS" start="2026-12-14T19:06:23.717786" elapsed="0.164814"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Error checking My Account page heading visibility: ${error}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-12-14T19:06:23.885808" elapsed="0.001164"/>
+</kw>
+<return>
+<value>${False}</value>
+<status status="NOT RUN" start="2026-12-14T19:06:23.888672" elapsed="0.001371"/>
+</return>
+<status status="NOT RUN" start="2026-12-14T19:06:23.883309" elapsed="0.007593"/>
+</branch>
+<status status="PASS" start="2026-12-14T19:06:23.717605" elapsed="0.174101"/>
+</try>
+<msg time="2026-12-14T19:06:23.892424" level="INFO">${is_logged_in} = True</msg>
+<var>${is_logged_in}</var>
+<doc>Returns True if the My Account heading becomes visible (waits up to 5s).</doc>
+<status status="PASS" start="2026-12-14T19:06:23.714441" elapsed="0.178185"/>
+</kw>
+<kw name="Get My Account Page Title" owner="MyAccountPage">
+<kw name="Get Title" owner="Browser">
+<msg time="2026-12-14T19:06:23.913989" level="INFO">Title: 'My Account'</msg>
+<msg time="2026-12-14T19:06:23.914379" level="INFO">${title} = My Account</msg>
+<var>${title}</var>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.900419" elapsed="0.014113"/>
+</kw>
+<return>
+<value>${title}</value>
+<status status="PASS" start="2026-12-14T19:06:23.918914" elapsed="0.001602"/>
+</return>
+<msg time="2026-12-14T19:06:23.923555" level="INFO">${title} = My Account</msg>
+<var>${title}</var>
+<doc>Returns the page title.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.899016" elapsed="0.024732"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>My Account Page Title: ${title}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.935953" elapsed="0.007482"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${is_logged_in}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.946563" elapsed="0.001581"/>
+</kw>
+<kw name="Close Application" owner="config" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-12-14T19:06:25.016310" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.951649" elapsed="1.064998"/>
+</kw>
+<doc>Closes the browser.</doc>
+<status status="PASS" start="2026-12-14T19:06:23.950228" elapsed="1.068985"/>
+</kw>
+<tag>master</tag>
+<tag>regression</tag>
+<tag>sanity</tag>
+<status status="PASS" start="2026-12-14T19:06:17.553040" elapsed="7.467086"/>
+</test>
+<doc>Test Case: Login with Valid Credentials
+
+Steps:
+1) Navigate to the application URL
+2) Navigate to Login page via Home page
+3) Enter valid credentials and log in
+4) Verify successful login by checking 'My Account' page presence</doc>
+<status status="PASS" start="2026-12-14T19:06:17.481110" elapsed="7.569620"/>
+</suite>
+<status status="PASS" start="2026-12-14T19:06:02.309493" elapsed="22.763318"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">account</stat>
+<stat pass="2" fail="0" skip="0">master</stat>
+<stat pass="2" fail="0" skip="0">regression</stat>
+<stat pass="2" fail="0" skip="0">sanity</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="2" fail="0" skip="0">Tests</stat>
+<stat name="Account Registration" id="s1-s1" pass="1" fail="0" skip="0">Tests.Account Registration</stat>
+<stat name="Login" id="s1-s2" pass="1" fail="0" skip="0">Tests.Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

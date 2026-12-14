@@ -1,0 +1,4 @@
+--outputdir results/e2e
+--include end-to-end
+--loglevel INFO
+--name EndToEnd_Suite

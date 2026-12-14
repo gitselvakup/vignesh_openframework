@@ -1,0 +1,4 @@
+--outputdir results/smoke
+--include smoke
+--loglevel INFO
+--name Smoke_Suite

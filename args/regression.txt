@@ -1,0 +1,4 @@
+--outputdir results/regression
+--include regression
+--loglevel INFO
+--name Regression_Suite

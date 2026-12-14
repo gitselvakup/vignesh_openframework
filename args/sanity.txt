@@ -1,0 +1,4 @@
+--outputdir results/sanity
+--include sanity
+--loglevel INFO
+--name Sanity_Suite
