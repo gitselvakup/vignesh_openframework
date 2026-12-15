@@ -1,0 +1,22 @@
+allure-robotframework
+Faker
+openpyxl
+playwright
+pytest-rerunfailures
+python-slugify
+requests
+robotframework
+robotframework-browser
+robotframework-pabot
+robotframework-pythonlibcore
+robotframework-retryfailed
+urllib3
+
+
+#Usage
+#Once you have this file in your project root, install all dependencies in one go:
+# pip install -r requirements.txt
+
+
+#Then install browsers:
+# playwright install
